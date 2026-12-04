@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CalmCI: a reusable GitHub Actions workflow pack. Ten commented templates, SHA-pinned actions, least-privilege permissions. US$19, one-time.">
+  <title>CalmCI — Reusable GitHub Actions Workflow Pack</title>
+  <style>
+    :root {
+      --bg: #f3f0ea;
+      --paper: #fffcf6;
+      --ink: #1b1a17;
+      --muted: #5c594f;
+      --line: #d9d2c4;
+      --accent: #0e4f4a;
+      --accent-2: #163a4a;
+      --warn-bg: #f8eedd;
+      --warn: #6b4a12;
+      --ok: #1d4d3a;
+      --radius: 12px;
+      --max: 46rem;
+      --wide: 58rem;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .bar {
+      max-width: var(--wide);
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+    nav { display: flex; gap: 0.9rem 1.1rem; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    nav a:hover { color: var(--ink); }
+    main { max-width: var(--wide); margin: 0 auto; padding: 0 1.25rem 4rem; }
+    .hero {
+      padding: 3.2rem 0 2.4rem;
+      max-width: var(--max);
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 650;
+      margin: 0 0 0.7rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+    .lead { font-size: 1.12rem; color: var(--muted); margin: 0 0 1.4rem; }
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin: 1.3rem 0 0.7rem;
+    }
+    .price {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .price span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 650;
+      padding: 0.7rem 1.15rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+    }
+    .btn:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+    .btn[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+    .pending {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #e6d3ad;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.55rem;
+      font-weight: 600;
+    }
+    .fine { font-size: 0.92rem; color: var(--muted); margin: 0.4rem 0 0; }
+    section {
+      padding: 2.2rem 0;
+      border-top: 1px solid var(--line);
+    }
+    h2 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+    }
+    h3 { font-size: 1.05rem; margin: 1.3rem 0 0.45rem; }
+    p, li { color: var(--ink); }
+    .muted, .sub { color: var(--muted); }
+    .prose { max-width: var(--max); }
+    ul.plain { margin: 0; padding: 0 0 0 1.15rem; }
+    ul.plain li { margin: 0.35rem 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    @media (min-width: 800px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.95rem 1rem 1rem;
+    }
+    .card ol { margin: 0; padding: 0 0 0 1.2rem; }
+    .card li { margin: 0.45rem 0; }
+    .card strong { display: inline; }
+    .num {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-right: 0.2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    th { background: #efeae0; font-weight: 650; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      padding: 0.12rem 0.4rem;
+      margin-right: 0.25rem;
+    }
+    .tag-yes { background: #e4f0e8; color: var(--ok); }
+    .tag-no { background: #f3eee6; color: var(--muted); }
+    .callout {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 0.9rem 1rem;
+      max-width: var(--max);
+    }
+    .buy-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.3rem 1.5rem;
+      max-width: var(--max);
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 1.6rem 1.25rem 2.2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer .inner { max-width: var(--wide); margin: 0 auto; }
+    footer strong { color: var(--ink); font-weight: 650; }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 2.1rem 0 1.6rem; }
+      section { padding: 1.6rem 0; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      td { border-bottom: 1px solid var(--line); }
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 650;
+        margin-bottom: 0.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#top">CalmCI</a>
+      <nav aria-label="Page">
+        <a href="#why">Why this pack</a>
+        <a href="#templates">Templates</a>
+        <a href="#verified">Verification</a>
+        <a href="#license">License</a>
+        <a href="#buy">Buy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <p class="eyebrow">CalmCI · Version 1.0.0</p>
+      <h1>Reusable GitHub Actions workflow pack</h1>
+      <p class="lead">Ten commented workflows with a reusable contract, SHA-pinned official actions, least-privilege permissions, job timeouts, and a monorepo required-check pattern. Read them, change them, and run them in your own repos.</p>
+      <div class="price-row">
+        <div class="price">US$19 <span>one-time · ZIP download</span></div>
+        <a class="btn" href="#buy">Buy</a>
+      </div>
+      <p class="fine">Use in your own and client projects. No subscription. 14-day, no-questions refund.</p>
+    </div>
+
+    <section id="why">
+      <div class="prose">
+        <h2>Why not just copy the official starters?</h2>
+        <p>GitHub’s official <a href="https://github.com/actions/starter-workflows">starter workflows</a> are a good way to get <em>a</em> CI file running in a new repository, and they are free. If one copied <code>node.js.yml</code> is all you need, use it.</p>
+        <p>This pack is for the next step:</p>
+        <ul class="plain">
+          <li>Starters are meant to be copied into every repo, then they drift: different action versions, different permissions, no timeouts.</li>
+          <li>Language starters typically pin actions with a floating tag such as <code>@v4</code>, not a full commit SHA.</li>
+          <li>They are not <code>workflow_call</code> reusable workflows, so a monorepo or a set of services cannot share one CI contract.</li>
+          <li>Add path filters, mark those jobs as required checks, and a skipped job blocks the pull request. The starters do not include the always-run “CI gate” that fixes this.</li>
+        </ul>
+        <p class="sub">CalmCI does not replace a mature internal workflow platform, and it does not promise to cut your Actions bill by any percentage.</p>
+      </div>
+    </section>
+
+    <section id="templates">
+      <h2>What you get</h2>
+      <p class="prose sub" style="margin-top:0">Ten workflows for <code>.github/workflows/</code>, plus example callers, a README that documents every input, an FAQ, a changelog, a license, and small sample projects with a script that assembles a throwaway test repo.</p>
+      <div class="grid" style="margin-top:1.1rem">
+        <div class="card">
+          <ol>
+            <li><strong>Reusable Node.js CI</strong> — npm, pnpm or Yarn; version matrix; lockfile-keyed cache</li>
+            <li><strong>Thin caller</strong> — triggers, concurrency and permissions in a small file that calls #1</li>
+            <li><strong>Reusable Python CI</strong> — pip cache, matrix, ruff + pytest by default</li>
+            <li><strong>Reusable Go CI</strong> — vet, build, test, optional race detector</li>
+            <li><strong>Docker to GHCR</strong> — build on PRs, push from <code>main</code> and version tags, layer cache</li>
+          </ol>
+        </div>
+        <div class="card">
+          <ol start="6">
+            <li><strong>Monorepo path filters + CI gate</strong> — run only the changed packages; require one job in branch protection</li>
+            <li><strong>Tag-based release</strong> — GitHub Release with <code>SHA256SUMS</code>, no third-party release action</li>
+            <li><strong>AWS deploy via GitHub OIDC</strong> — no long-lived keys; includes a dry-run mode</li>
+            <li><strong>Terraform plan / apply</strong> — plan on PRs, apply the <em>saved</em> plan on <code>main</code> behind an environment</li>
+            <li><strong>Security baseline</strong> — fails PRs on unpinned actions or missing <code>permissions:</code>; dependency review</li>
+          </ol>
+        </div>
+      </div>
+      <h3>Defaults that matter</h3>
+      <ul class="plain prose">
+        <li><code>permissions</code> set to the minimum; only the job that needs more gets more</li>
+        <li><code>timeout-minutes</code> on every job (GitHub’s default is six hours)</li>
+        <li>Stale runs cancelled on CI, never on deploys</li>
+        <li>Official actions pinned to a <strong>full commit SHA</strong>, with the version in a comment</li>
+        <li>Inputs passed through environment variables, not interpolated into scripts</li>
+        <li>Comments on the non-obvious lines: why Corepack must run before the pnpm cache, why the CI gate uses <code>if: always()</code>, why Terraform applies a saved plan</li>
+      </ul>
+    </section>
+
+    <section id="verified">
+      <h2>What has actually been checked</h2>
+      <div class="prose">
+        <p>The claims below are limited to what was run. Nothing here is a guarantee that the templates will pass in every repository or cloud account.</p>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Check</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Check">Static lint</td>
+            <td data-label="Result"><span class="tag tag-yes">Done</span> All 13 YAML files (10 templates + 3 example callers) pass actionlint v1.7.12 with ShellCheck 0.10.0, linted in a real repository layout. Every <code>with:</code> input used on a pinned action was compared with that action’s <code>action.yml</code> at the pinned commit.</td>
+          </tr>
+          <tr>
+            <td data-label="Check">GitHub-hosted runners</td>
+            <td data-label="Result"><span class="tag tag-yes">Done</span> On 2026-12-04 the templates were run on <code>ubuntu-24.04</code> runners in a private throwaway repository, using the sample projects shipped in the pack: Node, Python and Go CI (matrix legs green), monorepo path filtering and the CI gate (including a deliberately failing test and its fix), Docker push to GHCR, tag release with checksums, Terraform plan on a pull request and apply after merge, workflow hygiene (it failed on an unpinned action, as intended), and the AWS deploy workflow in dry-run mode. About 115 billable Linux minutes in total.</td>
+          </tr>
+          <tr>
+            <td data-label="Check">Not verified</td>
+            <td data-label="Result"><span class="tag tag-no">Limits</span> A real AWS role, Terraform against a real backend, the pnpm and Yarn paths, Go’s <code>race: true</code>, other operating systems, and <code>dependency-review</code> on a repository that has the dependency graph (the private test repo on the free plan returned HTTP 403). The pack includes a script so you can repeat the check in your own repository.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fine" style="margin-top:0.9rem">Action versions are pinned and dated 2026-12-04. Pins age; the README shows how to update them yourself.</p>
+    </section>
+
+    <section id="license">
+      <h2>License, refunds and support</h2>
+      <div class="prose">
+        <p>Sold by <strong>CalmCI</strong>. You may use the workflows in unlimited personal and client projects. You may not resell or republish the pack itself. The files are provided as-is; review and test them in your own environment, including cloud permissions, before production use. Third-party actions keep their own licenses. The included <code>LICENSE.txt</code> is a plain-language draft and is not legal advice.</p>
+        <p>You may request a full refund within 14 days of purchase, no questions asked, by emailing <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>. Polar refunds the tax automatically. File-download access is revoked when the refund is issued. After 14 days, refunds are at CalmCI’s discretion, except that a pack that could not be delivered or was defective will always be refunded. Polar, as Merchant of Record, may also refund an order on its own within 60 days to prevent a chargeback.</p>
+        <p>No future updates are guaranteed. CalmCI may occasionally publish a revised ZIP, but that is not part of the purchase and should not be expected.</p>
+        <p>Questions: <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>.</p>
+      </div>
+    </section>
+
+    <section id="buy">
+      <h2>Buy the pack</h2>
+      <div class="buy-box" id="buy-pending">
+        <div class="price">US$19 <span>one-time · delivered as a ZIP on Polar</span></div>
+        <p class="fine">No subscription or license server. After payment you download the files from Polar’s confirmation page and Customer Portal.</p>
+        <div class="price-row">
+          <a class="btn" aria-disabled="true" href="#buy-pending" title="Polar checkout link has not been added yet">Buy on Polar — US$19</a>
+          <span class="pending">Checkout link pending — not yet for sale</span>
+        </div>
+        <p class="fine">The Buy button is a placeholder. The Polar checkout URL will be added here after the product is published. Please do not treat this page as a live store until that link is filled in.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <p><strong>CalmCI is an independent project and is not affiliated with any employer.</strong></p>
+      <p>© 2026 CalmCI. Support: <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>. Draft license and policies are described above and in the pack; they are not legal advice.</p>
+    </div>
+  </footer>
+</body>
+</html>
