@@ -3,8 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CalmCI: a reusable GitHub Actions workflow pack. Ten commented templates, SHA-pinned actions, least-privilege permissions. US$19, one-time.">
+  <meta name="description" content="Stop copying starter workflows into every repo. Ten commented GitHub Actions workflows: reusable, SHA-pinned, least-privilege, with a monorepo CI gate. US$19, one-time.">
   <title>CalmCI — Reusable GitHub Actions Workflow Pack</title>
+  <link rel="canonical" href="https://baistiac.github.io/calmci-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalmCI">
+  <meta property="og:url" content="https://baistiac.github.io/calmci-site/">
+  <meta property="og:title" content="CalmCI — Reusable GitHub Actions Workflow Pack">
+  <meta property="og:description" content="Stop copying starter workflows into every repo. Ten commented, SHA-pinned, least-privilege GitHub Actions workflows plus a monorepo CI gate. US$19, one-time.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CalmCI — Reusable GitHub Actions Workflow Pack">
+  <meta name="twitter:description" content="Ten commented, SHA-pinned, least-privilege GitHub Actions workflows plus a monorepo CI gate. Linted with actionlint. US$19, one-time.">
   <style>
     :root {
       --bg: #f3f0ea;
@@ -228,7 +237,49 @@
         margin-bottom: 0.15rem;
       }
     }
-  </style>
+  
+    .btn-secondary { background: transparent; color: var(--accent); }
+    .btn-secondary:hover { background: #e4efec; color: var(--accent-2); }
+    pre.code {
+      background: #1b1f23; color: #e6e6e6; border-radius: var(--radius);
+      padding: 1rem 1.1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+      margin: 0.8rem 0 0.4rem; max-width: var(--wide);
+    }
+    pre.code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: none; padding: 0; color: inherit; }
+    .two { display: grid; grid-template-columns: 1fr; gap: 0.75rem; max-width: var(--wide); }
+    @media (min-width: 800px) { .two { grid-template-columns: 1fr 1fr; } }
+    ul.checks, ul.skips { list-style: none; margin: 0; padding: 0; }
+    ul.checks li, ul.skips li { margin: 0.45rem 0; padding-left: 1.4rem; position: relative; }
+    ul.checks li::before { content: "\2713"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+    ul.skips li::before { content: "\2013"; position: absolute; left: 0.2rem; color: var(--muted); font-weight: 700; }
+    details { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.2rem 1rem; margin: 0.6rem 0; max-width: var(--max); }
+    summary { cursor: pointer; font-weight: 650; padding: 0.7rem 0; }
+    details p { margin: 0 0 0.9rem; }
+    .verified-list { max-width: var(--max); padding-left: 1.15rem; }
+    .verified-list li { margin: 0.55rem 0; }
+    .author { max-width: var(--max); }
+
+    .btn-secondary { background: transparent; color: var(--accent); }
+    .btn-secondary:hover { background: #e4efec; color: var(--accent-2); }
+    pre.code {
+      background: #1b1f23; color: #e6e6e6; border-radius: var(--radius);
+      padding: 1rem 1.1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+      margin: 0.8rem 0 0.4rem; max-width: var(--wide);
+    }
+    pre.code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: none; padding: 0; color: inherit; }
+    .two { display: grid; grid-template-columns: 1fr; gap: 0.75rem; max-width: var(--wide); }
+    @media (min-width: 800px) { .two { grid-template-columns: 1fr 1fr; } }
+    ul.checks, ul.skips { list-style: none; margin: 0; padding: 0; }
+    ul.checks li, ul.skips li { margin: 0.45rem 0; padding-left: 1.4rem; position: relative; }
+    ul.checks li::before { content: "\2713"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+    ul.skips li::before { content: "\2013"; position: absolute; left: 0.2rem; color: var(--muted); font-weight: 700; }
+    details { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.2rem 1rem; margin: 0.6rem 0; max-width: var(--max); }
+    summary { cursor: pointer; font-weight: 650; padding: 0.7rem 0; }
+    details p { margin: 0 0 0.9rem; }
+    .verified-list { max-width: var(--max); padding-left: 1.15rem; }
+    .verified-list li { margin: 0.55rem 0; }
+    .author { max-width: var(--max); }
+</style>
 </head>
 <body>
   <header>
@@ -237,8 +288,9 @@
       <nav aria-label="Page">
         <a href="#why">Why this pack</a>
         <a href="#templates">Templates</a>
+        <a href="#preview">Preview</a>
         <a href="#verified">Verification</a>
-        <a href="#license">License</a>
+        <a href="#faq">FAQ</a>
         <a href="#buy">Buy</a>
       </nav>
     </div>
@@ -246,14 +298,15 @@
 
   <main id="top">
     <div class="hero">
-      <p class="eyebrow">CalmCI · Version 1.0.0</p>
-      <h1>Reusable GitHub Actions workflow pack</h1>
-      <p class="lead">Ten commented workflows with a reusable contract, SHA-pinned official actions, least-privilege permissions, job timeouts, and a monorepo required-check pattern. Read them, change them, and run them in your own repos.</p>
+      <p class="eyebrow">CalmCI · GitHub Actions workflow pack · v1.0.0</p>
+      <h1>Stop copying starter workflows into every repo.</h1>
+      <p class="lead">Ten commented GitHub Actions workflows: reusable through <code>workflow_call</code>, SHA-pinned, least-privilege, and including a monorepo required-check gate that does not hang your pull requests. Linted with <code>actionlint</code> and run on GitHub-hosted runners. Read them, change them, run them in your own repos.</p>
       <div class="price-row">
         <div class="price">US$19 <span>one-time · ZIP download</span></div>
-        <a class="btn" href="https://buy.polar.sh/polar_cl_qvj6QXRawhkFOXmhJ9gohlATxRJtanHrpaoH24PIPu9">Buy now — US$19</a>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_qvj6QXRawhkFOXmhJ9gohlATxRJtanHrpaoH24PIPu9">Get the 10-workflow pack — US$19</a>
+        <a class="btn btn-secondary" href="https://github.com/baistiac/calmci-lite">Try 2 workflows free (CalmCI Lite)</a>
       </div>
-      <p class="fine">Use in your own and client projects. No subscription. 14-day, no-questions refund.</p>
+      <p class="fine">Use in your own and client projects. No subscription. 14-day, no-questions refund. Checkout and delivery by Polar.</p>
     </div>
 
     <section id="why">
@@ -267,7 +320,26 @@
           <li>They are not <code>workflow_call</code> reusable workflows, so a monorepo or a set of services cannot share one CI contract.</li>
           <li>Add path filters, mark those jobs as required checks, and a skipped job blocks the pull request. The starters do not include the always-run “CI gate” that fixes this.</li>
         </ul>
-        <p class="sub">CalmCI does not replace a mature internal workflow platform, and it does not promise to cut your Actions bill by any percentage.</p>
+      </div>
+      <h3 style="margin-top:1.6rem">Who this pack is for, and who can skip it</h3>
+      <div class="two">
+        <div class="card">
+          <strong>Useful if you…</strong>
+          <ul class="checks">
+            <li>maintain several repos or packages and want one shared CI contract instead of drifting copies;</li>
+            <li>added monorepo path filters and hit the skipped-required-check merge trap;</li>
+            <li>build client repos and keep rewriting the same pinning, <code>permissions:</code> and timeout boilerplate;</li>
+            <li>want readable YAML you can audit, diff and defend in code review.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Skip it if you…</strong>
+          <ul class="skips">
+            <li>only need one copied official starter for a single small repo;</li>
+            <li>already maintain a mature internal workflow-template repository;</li>
+            <li>want a hosted CI product, or a guaranteed percentage cut on your Actions bill. This pack does not promise one.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -305,51 +377,129 @@
       </ul>
     </section>
 
+    <section id="preview">
+      <h2>See how the YAML is written before you buy</h2>
+      <p class="prose sub" style="margin-top:0">A real excerpt from <code>reusable-ci-node.yml</code> in the pack: least-privilege permissions, a timeout, a pinned action with its version in a comment, and a comment that explains a non-obvious ordering.</p>
+      <pre class="code"><code># reusable-ci-node.yml (excerpt, from the pack)
+...
+# Least privilege at the workflow level. Callers can only add permissions;
+# they cannot silently inherit a broader default from this file.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node-version }}
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      # Do not cancel sibling versions when one version fails. You want the
+      # full matrix result on a pull request, not just the first breakage.
+      fail-fast: false
+      # Cap parallelism so a typo in node-versions cannot explode minutes.
+      max-parallel: 4
+      matrix:
+        node-version: ${{ fromJSON(inputs.node-versions) }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - name: Check out the repository
+        # actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Enable Corepack for pnpm or Yarn
+        if: inputs.package-manager == &#x27;pnpm&#x27; || inputs.package-manager == &#x27;yarn&#x27;
+        # Corepack must run *before* setup-node&#x27;s cache, otherwise the cache
+        # lookup cannot see the pnpm/Yarn store path.
+        run: corepack enable
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        # actions/setup-node@v7.2.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: ${{ inputs.package-manager }}
+...</code></pre>
+      <p class="fine">Want two complete files first? <a href="https://github.com/baistiac/calmci-lite">CalmCI Lite</a> is free: a workflow-hygiene check (fails PRs on unpinned actions or missing <code>permissions:</code>) and a minimal CI gate example, both passing <code>actionlint</code>.</p>
+    </section>
+
     <section id="verified">
       <h2>What has actually been checked</h2>
       <div class="prose">
         <p>The claims below are limited to what was run. Nothing here is a guarantee that the templates will pass in every repository or cloud account.</p>
       </div>
-      <table>
-        <thead>
-          <tr><th>Check</th><th>Result</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Check">Static lint</td>
-            <td data-label="Result"><span class="tag tag-yes">Done</span> All 13 YAML files (10 templates + 3 example callers) pass actionlint v1.7.12 with ShellCheck 0.10.0, linted in a real repository layout. Every <code>with:</code> input used on a pinned action was compared with that action’s <code>action.yml</code> at the pinned commit.</td>
-          </tr>
-          <tr>
-            <td data-label="Check">GitHub-hosted runners</td>
-            <td data-label="Result"><span class="tag tag-yes">Done</span> On 2026-12-04 the templates were run on <code>ubuntu-24.04</code> runners in a private throwaway repository, using the sample projects shipped in the pack: Node, Python and Go CI (matrix legs green), monorepo path filtering and the CI gate (including a deliberately failing test and its fix), Docker push to GHCR, tag release with checksums, Terraform plan on a pull request and apply after merge, workflow hygiene (it failed on an unpinned action, as intended), and the AWS deploy workflow in dry-run mode. About 115 billable Linux minutes in total.</td>
-          </tr>
-          <tr>
-            <td data-label="Check">Not verified</td>
-            <td data-label="Result"><span class="tag tag-no">Limits</span> A real AWS role, Terraform against a real backend, the pnpm and Yarn paths, Go’s <code>race: true</code>, other operating systems, and <code>dependency-review</code> on a repository that has the dependency graph (the private test repo on the free plan returned HTTP 403). The pack includes a script so you can repeat the check in your own repository.</td>
-          </tr>
-        </tbody>
-      </table>
+      <ul class="verified-list">
+        <li><span class="tag tag-yes">Done</span> <strong>Static lint.</strong> All 13 YAML files (10 templates + 3 example callers) pass actionlint v1.7.12 with ShellCheck 0.10.0, linted in a real repository layout. Every <code>with:</code> input used on a pinned action was compared with that action’s <code>action.yml</code> at the pinned commit.</li>
+        <li><span class="tag tag-yes">Done</span> <strong>GitHub-hosted runners (2026-12-04).</strong> Run on <code>ubuntu-24.04</code> in a private throwaway repository, using the sample projects shipped in the pack: Node, Python and Go CI (matrix legs green); monorepo path filtering and the CI gate (including a deliberately failing test and its fix); Docker push to GHCR; tag release with checksums; Terraform plan on a pull request and apply after merge; workflow hygiene (it failed on an unpinned action, as intended); and the AWS deploy workflow in dry-run mode. About 115 billable Linux minutes in total.</li>
+        <li><span class="tag tag-no">Limits</span> <strong>Not verified.</strong> A real AWS role, Terraform against a real backend, the pnpm and Yarn paths, Go’s <code>race: true</code>, other operating systems, and <code>dependency-review</code> on a repository that has the dependency graph (the private test repo on the free plan returned HTTP 403). The pack includes a script so you can repeat the check in your own repository.</li>
+      </ul>
       <p class="fine" style="margin-top:0.9rem">Action versions are pinned and dated 2026-12-04. Pins age; the README shows how to update them yourself.</p>
-    </section>
-
-    <section id="license">
-      <h2>License, refunds and support</h2>
-      <div class="prose">
-        <p>Sold by <strong>CalmCI</strong>. You may use the workflows in unlimited personal and client projects. You may not resell or republish the pack itself. The files are provided as-is; review and test them in your own environment, including cloud permissions, before production use. Third-party actions keep their own licenses. The included <code>LICENSE.txt</code> is a plain-language draft and is not legal advice.</p>
-        <p>You may request a full refund within 14 days of purchase, no questions asked, by emailing <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>. Polar refunds the tax automatically. File-download access is revoked when the refund is issued. After 14 days, refunds are at CalmCI’s discretion, except that a pack that could not be delivered or was defective will always be refunded. Polar, as Merchant of Record, may also refund an order on its own within 60 days to prevent a chargeback.</p>
-        <p>No future updates are guaranteed. CalmCI may occasionally publish a revised ZIP, but that is not part of the purchase and should not be expected.</p>
-        <p>Questions: <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>.</p>
-      </div>
     </section>
 
     <section id="buy">
       <h2>Buy the pack</h2>
       <div class="buy-box">
         <div class="price">US$19 <span>one-time · delivered as a ZIP on Polar</span></div>
-        <p class="fine">No subscription or license server. After payment you download the files from Polar’s confirmation page and Customer Portal.</p>
+        <h3 style="margin-top:1rem">What is in the ZIP</h3>
+        <ul class="plain">
+          <li>10 commented workflow templates for <code>.github/workflows/</code></li>
+          <li>3 thin example callers (Python, Go, tag release)</li>
+          <li><code>README.md</code> with every input documented, <code>FAQ.md</code>, <code>CHANGELOG.md</code>, <code>LICENSE.txt</code></li>
+          <li>Sample projects (Node, Python, Go, Terraform) and <code>verification/make-test-repo.sh</code> to try every template in a throwaway repo</li>
+        </ul>
+        <p class="fine">No subscription or license server. Unlimited personal and client projects. 14-day, no-questions refund. After payment you download the files from Polar’s confirmation page and Customer Portal.</p>
         <div class="price-row">
-          <a class="btn" href="https://buy.polar.sh/polar_cl_qvj6QXRawhkFOXmhJ9gohlATxRJtanHrpaoH24PIPu9">Buy now — US$19</a>
+          <a class="btn" href="https://buy.polar.sh/polar_cl_qvj6QXRawhkFOXmhJ9gohlATxRJtanHrpaoH24PIPu9">Get the 10-workflow pack — US$19</a>
+          <a class="btn btn-secondary" href="https://github.com/baistiac/calmci-lite">Try 2 workflows free first</a>
         </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>How is this different from <code>actions/starter-workflows</code>?</summary>
+        <p>The starters optimize for “first pipeline in a new repo”. This pack optimizes for reuse, tighter defaults (SHA pins, explicit <code>permissions</code>, timeouts, stale-run cancellation) and the monorepo required-check problem. If one copied Node workflow is enough for you, you do not need this pack.</p>
+      </details>
+      <details>
+        <summary>Can I use it in private repositories and for client work?</summary>
+        <p>Yes. Unlimited personal and client projects. You may not resell or republish the pack itself.</p>
+      </details>
+      <details>
+        <summary>Is there a subscription, account or license server?</summary>
+        <p>No. It is a set of files you download and own.</p>
+      </details>
+      <details>
+        <summary>Have the workflows actually been run?</summary>
+        <p>Yes, on GitHub-hosted <code>ubuntu-24.04</code> runners against the sample projects in the pack, and they pass actionlint and ShellCheck. See “What has actually been checked” above for what was and was not verified; <code>verification/make-test-repo.sh</code> repeats the check in your own repository.</p>
+      </details>
+      <details>
+        <summary>My pnpm or Yarn job fails at the cache step.</summary>
+        <p>Both use Corepack in this pack, so <code>package.json</code> needs a <code>packageManager</code> field (for example <code>"packageManager": "pnpm@10.0.0"</code>) and the lockfile must be committed in <code>working-directory</code>. The pnpm and Yarn paths were not run in our verification, so tell us if you hit something else.</p>
+      </details>
+      <details>
+        <summary>Can I require <code>CI gate</code> on a private free-plan repository?</summary>
+        <p>GitHub does not offer rulesets or branch protection on private repositories on the free plan. The gate job itself works there; enforcement needs a paid plan or a public repository.</p>
+      </details>
+      <details>
+        <summary>Do I get updates?</summary>
+        <p>No future updates are guaranteed. The files are plain YAML with no lock-in, and the README shows how to refresh the pinned SHAs yourself (Dependabot can also update SHA pins). A revised ZIP may occasionally be published, but that is not part of the purchase.</p>
+      </details>
+      <details>
+        <summary>Refunds?</summary>
+        <p>Full refund within 14 days of purchase, no questions asked, by emailing <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>. Polar refunds the tax automatically and file-download access is revoked when the refund is issued. After 14 days, refunds are at the seller’s discretion, except that a pack that could not be delivered or was defective will always be refunded. Polar, as Merchant of Record, may also refund an order on its own within 60 days to prevent a chargeback.</p>
+      </details>
+    </section>
+
+    <section id="license">
+      <h2>License and author</h2>
+      <div class="prose author">
+        <p>Built and maintained by <a href="https://github.com/baistiac"><strong>baistiac</strong></a>, an independent developer. I also publish the free <a href="https://marketplace.visualstudio.com/items?itemName=baistiac.pinlens">PinLens</a> VS Code extension for reading SHA-pinned actions. Checkout, tax handling and file delivery are handled by Polar as Merchant of Record.</p>
+        <p>Sold by <strong>CalmCI</strong>. You may use the workflows in unlimited personal and client projects. You may not resell or republish the pack itself. The files are provided as-is; review and test them in your own environment, including cloud permissions, before production use. Third-party actions keep their own licenses. The included <code>LICENSE.txt</code> is a plain-language draft and is not legal advice.</p>
+        <p>Questions or refund requests: <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>.</p>
       </div>
     </section>
   </main>
@@ -357,8 +507,30 @@
   <footer>
     <div class="inner">
       <p><strong>CalmCI is an independent project and is not affiliated with any employer.</strong></p>
-      <p>© 2026 CalmCI. Support: <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>. Draft license and policies are described above and in the pack; they are not legal advice.</p>
+      <p>© 2026 CalmCI. Support: <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>.</p>
     </div>
   </footer>
+
+  <script>
+  // Pass campaign tags from this page's URL on to the Polar checkout links, so Polar
+  // records the source in the order metadata. No cookies, no third-party requests.
+  (function () {
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'reference_id'];
+    var incoming = new URLSearchParams(window.location.search);
+    var pairs = [];
+    keys.forEach(function (k) { var v = incoming.get(k); if (v) pairs.push([k, v]); });
+    if (!pairs.length) {
+      // Visitor arrived without tags: mark the click as coming from this page.
+      pairs = [['utm_source', 'site'], ['utm_medium', 'buy-button'], ['utm_campaign', 'untagged']];
+    }
+    document.querySelectorAll('a[href^="https://buy.polar.sh/"]').forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        pairs.forEach(function (p) { if (!u.searchParams.has(p[0])) u.searchParams.set(p[0], p[1]); });
+        a.href = u.toString();
+      } catch (e) {}
+    });
+  })();
+  </script>
 </body>
 </html>
