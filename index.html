@@ -292,6 +292,7 @@
         <a href="#verified">Verification</a>
         <a href="#faq">FAQ</a>
         <a href="#buy">Buy</a>
+        <a href="#guide">Speed-Up Guide</a>
       </nav>
     </div>
   </header>
@@ -458,6 +459,29 @@ jobs:
       </div>
     </section>
 
+    <section id="guide">
+      <h2>Also: the CI Speed-Up Guide</h2>
+      <div class="buy-box">
+        <h3 style="margin-top:0">GitHub Actions CI Speed-Up Guide: Faster Without Breaking Checks</h3>
+        <p>A practical guide to making CI faster and cheaper on GitHub-hosted runners without weakening tests or branch protection—starting by measuring, then applying fixes ordered by effort.</p>
+        <p class="fine" style="margin-bottom:0.8rem"><strong>Who it’s for:</strong> Developers and maintainers whose GitHub Actions runs feel slow or expensive.</p>
+        <div class="price">US$7 <span>one-time · no subscription</span></div>
+        <h3 style="margin-top:1rem">What’s inside</h3>
+        <ul class="plain">
+          <li>Measuring slow steps: a <code>gh</code> + <code>jq</code> snippet and a cold vs. warm cache protocol</li>
+          <li>Caching, <code>concurrency</code> / <code>cancel-in-progress</code>, path filters without stuck required checks (the <code>ci-gate</code> pattern), and matrix trimming</li>
+          <li>Parallelism and sharding, artifacts vs. cache, Docker Buildx cache, and runner choices</li>
+          <li>35-page PDF plus 11 complete example workflow files (SHA-pinned, explicit <code>permissions</code>, timeouts, checked with <code>actionlint</code>, and test-run on GitHub-hosted runners)</li>
+        </ul>
+        <p class="fine" style="margin-top:0.85rem"><strong>Note:</strong> No benchmark claims—the guide shows what each change removes so you can measure on your own repo. The examples are generic templates; test them on a branch first.</p>
+        <div class="price-row">
+          <a class="btn" id="guide-buy" data-utm-fixed href="https://buy.polar.sh/polar_cl_fWhAqV3aN3KGwGvwAwUsbLN0ns5hgoR3BOMFu05EHAS?utm_source=site&utm_medium=buy-button&utm_campaign=speedup-guide&utm_content=guide-section">Get the Speed-Up Guide — US$7</a>
+          <a class="btn btn-secondary" href="https://github.com/baistiac/calmci-speedup-examples">Browse the free example workflows</a>
+        </div>
+        <p class="fine">Full refund within 14 days of purchase, no questions asked, by emailing <a href="mailto:ccc529ccc@gmail.com">ccc529ccc@gmail.com</a>.</p>
+      </div>
+    </section>
+
     <section id="faq">
       <h2>FAQ</h2>
       <details>
@@ -524,6 +548,7 @@ jobs:
       pairs = [['utm_source', 'site'], ['utm_medium', 'buy-button'], ['utm_campaign', 'untagged']];
     }
     document.querySelectorAll('a[href^="https://buy.polar.sh/"]').forEach(function (a) {
+      if (a.hasAttribute('data-utm-fixed')) return;
       try {
         var u = new URL(a.href);
         pairs.forEach(function (p) { if (!u.searchParams.has(p[0])) u.searchParams.set(p[0], p[1]); });
