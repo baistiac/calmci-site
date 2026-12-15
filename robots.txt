@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://baistiac.github.io/calmci-site/sitemap.xml
